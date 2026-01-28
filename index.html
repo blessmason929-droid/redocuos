@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verifying Access</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .captcha-box {
+      background: #fff;
+      border: 1px solid #dcdcdc;
+      padding: 25px 30px;
+      width: 320px;
+      border-radius: 6px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .box {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #999;
+      margin-right: 10px;
+      position: relative;
+    }
+
+    .box.checked::after {
+      content: "✔";
+      color: green;
+      font-size: 18px;
+      position: absolute;
+      top: -3px;
+      left: 2px;
+    }
+
+    .status {
+      margin-top: 15px;
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="captcha-box">
+  <strong>Security Check</strong>
+
+  <div class="checkbox">
+    <div class="box" id="checkBox"></div>
+    <span>I’m not a robot</span>
+  </div>
+
+  <div class="status" id="statusText">
+    Verifying access…
+  </div>
+</div>
+
+<script>
+  // Auto-pass after 2 seconds
+  setTimeout(() => {
+    document.getElementById("checkBox").classList.add("checked");
+    document.getElementById("statusText").textContent = "Access verified. Redirecting…";
+  }, 2000);
+
+  // Redirect after 3 seconds
+  setTimeout(() => {
+    window.location.href = "https://cndocsig.dn3.co/ftx/";
+  }, 3000);
+</script>
+
+</body>
+</html>
